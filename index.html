@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKY HERE! - UPSC Materials</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: rgba(10, 10, 10, 0.85);
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: rgba(20,20,20,0.6);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      color: #ff4b4b;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+    .intro {
+      text-align: center;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+      backdrop-filter: blur(12px);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+    .card h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: #ff4b4b;
+      margin-bottom: 0.5rem;
+    }
+    .materials {
+      margin-top: 1rem;
+    }
+    .material {
+      background: rgba(255,255,255,0.08);
+      padding: 0.8rem;
+      margin-bottom: 0.8rem;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .material h3 {
+      font-size: 1rem;
+      color: #fff;
+    }
+    .material small {
+      color: #aaa;
+      margin-bottom: 0.3rem;
+    }
+    .material button {
+      background: #ff4b4b;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .material button:hover {
+      background: #ff2222;
+    }
+    #popup-container {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 1000;
+    }
+    .popup {
+      background: rgba(0,0,0,0.85);
+      color: #0f0;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      animation: fadeInOut 4s forwards;
+    }
+    @keyframes fadeInOut {
+      0% {opacity: 0; transform: translateX(50px);}
+      10% {opacity: 1; transform: translateX(0);}
+      90% {opacity: 1; transform: translateX(0);}
+      100% {opacity: 0; transform: translateX(50px);}
+    }
+    canvas#bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <header>
+    <h1>SKY HERE!</h1>
+    <p>UPSC Resources Hub</p>
+  </header>
+  <div class="intro">
+    <p>Developed & curated by <strong>Akash Sankar</strong> — blending cyber aesthetics with free UPSC resources for every aspirant.</p>
+  </div>
+  <main>
+    <div class="grid" id="materialsGrid"></div>
+  </main>
+  <div id="popup-container"></div>
+
+  <script>
+    const subjects = [
+      {id:'polity',title:'Polity',description:'Consolidated notes, previous year Qs, MCQ sets',materials:[{id:'p1',title:'Polity Notes - 2025',url:'https://cdn.visionias.in/value_added_material/5ca16-polity.pdf',size:'4.2MB',type:'pdf',stage:'Prelims'},{id:'p2',title:'Polity MCQs',url:'https://uploads.iasscore.in/pdf/STATIC_MATERIAL_Polity_100.pdf',size:'2.1MB',type:'zip',stage:'Prelims'}]},
+      {id:'history',title:'History',description:'Ancient to Modern concise notes & timelines',materials:[{id:'h1',title:'Ancient History Notes',url:'https://drive.google.com/uc?export=download&id=DRIVE_FILE_ID_HISTORY',size:'5.4MB',type:'pdf',stage:'Prelims'}]},
+      {id:'geography',title:'Geography',description:'Maps, diagrams, pattern questions',materials:[{id:'g1',title:'Geography Diagrams',url:'https://cdn.visionias.in/value_added_material/7ef8f-geography-optional-paper-1-3.pdf',size:'3.2MB',type:'pdf',stage:'Prelims'}]},
+      {id:'economics',title:'Economics',description:'Indicators, graphs & quick formulas',materials:[{id:'e1',title:'Economics Cheatsheet',url:'https://cdn.visionias.in/value_added_material/63a09-pt_365_economy.pdf',size:'2.6MB',type:'pdf',stage:'Mains'}]},
+      {id:'environment',title:'Environment',description:'Biodiversity notes and policies',materials:[{id:'env1',title:'Environment Notes',url:'https://www.drishtiias.com/images/pdf/Environment%20&%20Ecology%20(Quick%20Book)%20-For%20web.pdf',size:'3.0MB',type:'pdf',stage:'Prelims'}]},
+      {id:'science',title:'Science & Tech',description:'Latest tech summaries & GS connections',materials:[{id:'s1',title:'Science Summary',url:'https://cdn.visionias.in/value_added_material/1fe1a-pt_365_science_and_technology.pdf',size:'1.2MB',type:'pdf',stage:'Prelims'}]},
+      {id:'ethics',title:'Ethics',description:'Case studies and answer frameworks',materials:[{id:'et1',title:'Ethics Cases',url:'https://cdn.visionias.in/value_added_material/064c0-mains_365_ethics.pdf',size:'2.9MB',type:'pdf',stage:'Mains'}]},
+      {id:'current',title:'Current Affairs',description:'Monthly compilations and editorials',materials:[{id:'c1',title:'Current Affairs - Jul 2025',url:'https://iasparliament.in-maa-1.linodeobjects.com/CurrentAffairs/Current-Affairs-Magazine-Prelim-Bits-december%202024_compressed.pdf',size:'8.1MB',type:'pdf',stage:'Prelims'}]},
+      {id:'optional',title:'Optional: Public Administration',description:'Syllabus-aligned notes',materials:[{id:'o1',title:'Public Admin Notes',url:'https://nibmehub.com/opac-service/pdf/read/Public%20Administration%20by%20Laxmikanth.pdf',size:'6.2MB',type:'pdf',stage:'Optional'}]},
+      {id:'ethn',title:'Sociology',description:'Concept maps & theorists',materials:[{id:'so1',title:'Sociology Concepts',url:'https://cdn.visionias.in/misc/gyeklxa42fs01707799820.pdf',size:'4.8MB',type:'pdf',stage:'Mains'}]},
+      {id:'geopol',title:'International Relations',description:'Treaties, institutions & case studies',materials:[{id:'ir1',title:'IR Summaries',url:'https://cdn.visionias.in/value_added_material/b7e53-pt_365_international_relations.pdf',size:'3.6MB',type:'pdf',stage:'Mains'}]},
+      {id:'law',title:'Law & Governance',description:'Acts, judgments & governance notes',materials:[{id:'l1',title:'Constitutional Law',url:'https://cdnbbsr.s3waas.gov.in/s380537a945c7aaa788ccfcdf1b99b5d8f/uploads/2023/05/2023050195.pdf',size:'5.0MB',type:'pdf',stage:'Mains'}]}
+    ];
+
+    function createCard(subject) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<h2>${subject.title}</h2><p>${subject.description}</p><div class="materials"></div>`;
+      const materialsDiv = card.querySelector('.materials');
+      subject.materials.forEach(m => {
+        const mat = document.createElement('div');
+        mat.className = 'material';
+        mat.innerHTML = `<h3>${m.title}</h3><small>${m.size} | ${m.type.toUpperCase()} | ${m.stage}</small><button>Download</button>`;
+        mat.querySelector('button').addEventListener('click', () => {
+          showPopup(`Initiating secure transfer: ${m.title}`);
+          setTimeout(()=> window.open(m.url,'_blank'),1000);
+        });
+        materialsDiv.appendChild(mat);
+      });
+      return card;
+    }
+
+    const grid = document.getElementById('materialsGrid');
+    subjects.forEach(s => grid.appendChild(createCard(s)));
+
+    function showPopup(msg) {
+      const popup = document.createElement('div');
+      popup.className = 'popup';
+      popup.innerText = msg;
+      document.getElementById('popup-container').appendChild(popup);
+      setTimeout(()=> popup.remove(), 4000);
+    }
+
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let drops = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createDrop() {
+      return {
+        x: Math.random() * canvas.width,
+        y: 0,
+        r: Math.random() * 2 + 1,
+        d: Math.random() * 0.5 + 0.5
+      };
+    }
+    for (let i=0;i<100;i++) drops.push(createDrop());
+
+    function draw() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = 'rgba(255,255,255,0.15)';
+      ctx.beginPath();
+      for (let i=0;i<drops.length;i++) {
+        let d = drops[i];
+        ctx.moveTo(d.x, d.y);
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI*2, true);
+      }
+      ctx.fill();
+      move();
+    }
+
+    function move() {
+      for (let i=0;i<drops.length;i++) {
+        let d = drops[i];
+        d.y += d.d*3;
+        if (d.y > canvas.height) {
+          drops[i] = createDrop();
+          drops[i].y = 0;
+        }
+      }
+    }
+    setInterval(draw, 33);
+  </script>
+</body>
+</html>
