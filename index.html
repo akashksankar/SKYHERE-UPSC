@@ -1,237 +1,230 @@
-<!DOCTYPE html>
+<!--
+  File: index.html
+  Standalone static site (no Jekyll). Drop this file into your repo root or /docs and add a .nojekyll file.
+  Features: mobile-first, animations, custom cursor, water-drop glass background, portfolio + UPSC resources, download modal, accessible touches.
+--><!doctype html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SKY HERE! - UPSC Materials</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SKY HERE! — Akash Sankar • Portfolio & UPSC Vault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&display=swap');
+    :root{
+      --bg-1:#06080a; --bg-2:#0f1316; --accent:#d62828; --muted:#bfc9d6; --glass:rgba(255,255,255,0.04);
+      --radius:14px; --mono: 'Orbitron', monospace; --ui:'Inter', system-ui, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:#e6eef7;font-family:var(--ui);-webkit-font-smoothing:antialiased}
+    a{color:inherit}/* layout */
+.wrap{max-width:1100px;margin:0 auto;padding:18px;position:relative;z-index:3}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7a1b1b);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700}
+.site-title{font-family:var(--mono);font-size:20px}
+.site-sub{font-size:12px;color:var(--muted)}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      font-family: 'Rajdhani', sans-serif;
-      background: rgba(10, 10, 10, 0.85);
-      color: #f5f5f5;
-      overflow-x: hidden;
-    }
-    header {
-      text-align: center;
-      padding: 2rem 1rem;
-      background: rgba(20,20,20,0.6);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255,255,255,0.2);
-    }
-    header h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.5rem;
-      color: #ff4b4b;
-      margin-bottom: 0.5rem;
-    }
-    header p {
-      font-size: 1.2rem;
-      color: #ccc;
-    }
-    .intro {
-      text-align: center;
-      padding: 1rem 2rem;
-      font-size: 1.1rem;
-      color: #ddd;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      padding: 2rem;
-    }
-    .card {
-      background: rgba(255,255,255,0.05);
-      border-radius: 16px;
-      padding: 1rem;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-      transition: transform 0.3s ease;
-      backdrop-filter: blur(12px);
-    }
-    .card:hover {
-      transform: translateY(-6px);
-    }
-    .card h2 {
-      font-family: 'Orbitron', sans-serif;
-      color: #ff4b4b;
-      margin-bottom: 0.5rem;
-    }
-    .materials {
-      margin-top: 1rem;
-    }
-    .material {
-      background: rgba(255,255,255,0.08);
-      padding: 0.8rem;
-      margin-bottom: 0.8rem;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-    }
-    .material h3 {
-      font-size: 1rem;
-      color: #fff;
-    }
-    .material small {
-      color: #aaa;
-      margin-bottom: 0.3rem;
-    }
-    .material button {
-      background: #ff4b4b;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      color: #fff;
-      font-family: 'Rajdhani', sans-serif;
-      cursor: pointer;
-      transition: background 0.3s ease;
-    }
-    .material button:hover {
-      background: #ff2222;
-    }
-    #popup-container {
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      z-index: 1000;
-    }
-    .popup {
-      background: rgba(0,0,0,0.85);
-      color: #0f0;
-      padding: 0.8rem 1rem;
-      border-radius: 8px;
-      font-family: monospace;
-      animation: fadeInOut 4s forwards;
-    }
-    @keyframes fadeInOut {
-      0% {opacity: 0; transform: translateX(50px);}
-      10% {opacity: 1; transform: translateX(0);}
-      90% {opacity: 1; transform: translateX(0);}
-      100% {opacity: 0; transform: translateX(50px);}
-    }
-    canvas#bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-    }
+/* hero */
+.hero{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.04)}
+h1{font-family:var(--mono);font-size:22px;margin:0}
+.lead{color:var(--muted);margin-top:8px}
+.ctas{display:flex;gap:10px;margin-top:12px}
+.btn{padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#a71b1b);border:none;color:white;box-shadow:0 12px 40px rgba(214,40,40,0.1)}
+
+/* sections */
+main{margin-top:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+.tab.active{background:rgba(255,255,255,0.02);border-color:rgba(214,40,40,0.14)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);min-height:110px;display:flex;flex-direction:column}
+.card .title{font-family:var(--mono);font-weight:700}
+.card .desc{color:var(--muted);font-size:13px;margin-top:6px}
+
+/* materials list */
+.materials{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.material{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)}
+.download{background:transparent;border:none;color:var(--accent);font-weight:800;cursor:pointer}
+
+/* portfolio */
+.projects{display:grid;grid-template-columns:1fr;gap:10px}
+.project{display:flex;gap:12px;align-items:center}
+.thumb{width:86px;height:66px;border-radius:8px;background:linear-gradient(180deg,#0d0f11,#0b0c0e);display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.proj-meta{flex:1}
+.proj-title{font-weight:800}
+.proj-desc{color:var(--muted);font-size:13px}
+
+footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:20px;height:20px;border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:screen;background:radial-gradient(circle at 40% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.15) 30%)}
+.cursor.small{width:10px;height:10px}
+
+/* hacker popups */
+.popup{position:fixed;right:12px;top:12px;z-index:1200;background:linear-gradient(180deg,#071018,#0f1113);border:1px solid rgba(214,40,40,0.12);padding:10px 12px;border-radius:10px;color:var(--muted);font-family:var(--mono);font-size:13px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:1500}
+.modal.show{display:flex}
+.modal .panel{background:linear-gradient(180deg,#0e1012,#0b0d0f);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);min-width:300px}
+.progress{height:8px;background:rgba(255,255,255,0.03);border-radius:8px;margin-top:8px}
+.progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ff6b6b);border-radius:8px}
+
+/* background canvas */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+@media(min-width:900px){
+  .hero{grid-template-columns:1fr 420px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .projects{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){
+  body{font-size:15px}
+  .cursor{display:none}
+}
+
   </style>
 </head>
 <body>
-  <canvas id="bg"></canvas>
-  <header>
-    <h1>SKY HERE!</h1>
-    <p>UPSC Resources Hub</p>
-  </header>
-  <div class="intro">
-    <p>Developed & curated by <strong>Akash Sankar</strong> — blending cyber aesthetics with free UPSC resources for every aspirant.</p>
+  <canvas id="bgCanvas"></canvas>
+  <div class="cursor" id="cursorEl" aria-hidden="true"></div>  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <div class="site-title">SKY HERE!</div>
+          <div class="site-sub">Akash Sankar — Cybersecurity & UI Artist</div>
+        </div>
+      </div>
+      <nav aria-label="main nav">
+        <button class="tab active" data-tab="resources">Resources</button>
+        <button class="tab" data-tab="portfolio">Portfolio</button>
+        <button class="tab" data-tab="about">About</button>
+      </nav>
+    </header><section class="hero panel" aria-labelledby="heroTitle">
+  <div>
+    <h1 id="heroTitle">Secure systems. Cinematic interfaces.</h1>
+    <div class="lead">Developer portfolio + free UPSC materials hub — optimized for mobile, designed with drama.</div>
+    <div class="ctas">
+      <button class="btn primary" id="exploreBtn">Explore the Vault</button>
+      <button class="btn" id="contactBtn">Contact Akash</button>
+    </div>
   </div>
-  <main>
-    <div class="grid" id="materialsGrid"></div>
-  </main>
-  <div id="popup-container"></div>
+  <div style="display:none" aria-hidden="true">
+    <!-- reserved for future mockup visual -->
+  </div>
+</section>
 
-  <script>
-    const subjects = [
-      {id:'polity',title:'Polity',description:'Consolidated notes, previous year Qs, MCQ sets',materials:[{id:'p1',title:'Polity Notes - 2025',url:'https://cdn.visionias.in/value_added_material/5ca16-polity.pdf',size:'4.2MB',type:'pdf',stage:'Prelims'},{id:'p2',title:'Polity MCQs',url:'https://uploads.iasscore.in/pdf/STATIC_MATERIAL_Polity_100.pdf',size:'2.1MB',type:'zip',stage:'Prelims'}]},
-      {id:'history',title:'History',description:'Ancient to Modern concise notes & timelines',materials:[{id:'h1',title:'Ancient History Notes',url:'https://drive.google.com/uc?export=download&id=DRIVE_FILE_ID_HISTORY',size:'5.4MB',type:'pdf',stage:'Prelims'}]},
-      {id:'geography',title:'Geography',description:'Maps, diagrams, pattern questions',materials:[{id:'g1',title:'Geography Diagrams',url:'https://cdn.visionias.in/value_added_material/7ef8f-geography-optional-paper-1-3.pdf',size:'3.2MB',type:'pdf',stage:'Prelims'}]},
-      {id:'economics',title:'Economics',description:'Indicators, graphs & quick formulas',materials:[{id:'e1',title:'Economics Cheatsheet',url:'https://cdn.visionias.in/value_added_material/63a09-pt_365_economy.pdf',size:'2.6MB',type:'pdf',stage:'Mains'}]},
-      {id:'environment',title:'Environment',description:'Biodiversity notes and policies',materials:[{id:'env1',title:'Environment Notes',url:'https://www.drishtiias.com/images/pdf/Environment%20&%20Ecology%20(Quick%20Book)%20-For%20web.pdf',size:'3.0MB',type:'pdf',stage:'Prelims'}]},
-      {id:'science',title:'Science & Tech',description:'Latest tech summaries & GS connections',materials:[{id:'s1',title:'Science Summary',url:'https://cdn.visionias.in/value_added_material/1fe1a-pt_365_science_and_technology.pdf',size:'1.2MB',type:'pdf',stage:'Prelims'}]},
-      {id:'ethics',title:'Ethics',description:'Case studies and answer frameworks',materials:[{id:'et1',title:'Ethics Cases',url:'https://cdn.visionias.in/value_added_material/064c0-mains_365_ethics.pdf',size:'2.9MB',type:'pdf',stage:'Mains'}]},
-      {id:'current',title:'Current Affairs',description:'Monthly compilations and editorials',materials:[{id:'c1',title:'Current Affairs - Jul 2025',url:'https://iasparliament.in-maa-1.linodeobjects.com/CurrentAffairs/Current-Affairs-Magazine-Prelim-Bits-december%202024_compressed.pdf',size:'8.1MB',type:'pdf',stage:'Prelims'}]},
-      {id:'optional',title:'Optional: Public Administration',description:'Syllabus-aligned notes',materials:[{id:'o1',title:'Public Admin Notes',url:'https://nibmehub.com/opac-service/pdf/read/Public%20Administration%20by%20Laxmikanth.pdf',size:'6.2MB',type:'pdf',stage:'Optional'}]},
-      {id:'ethn',title:'Sociology',description:'Concept maps & theorists',materials:[{id:'so1',title:'Sociology Concepts',url:'https://cdn.visionias.in/misc/gyeklxa42fs01707799820.pdf',size:'4.8MB',type:'pdf',stage:'Mains'}]},
-      {id:'geopol',title:'International Relations',description:'Treaties, institutions & case studies',materials:[{id:'ir1',title:'IR Summaries',url:'https://cdn.visionias.in/value_added_material/b7e53-pt_365_international_relations.pdf',size:'3.6MB',type:'pdf',stage:'Mains'}]},
-      {id:'law',title:'Law & Governance',description:'Acts, judgments & governance notes',materials:[{id:'l1',title:'Constitutional Law',url:'https://cdnbbsr.s3waas.gov.in/s380537a945c7aaa788ccfcdf1b99b5d8f/uploads/2023/05/2023050195.pdf',size:'5.0MB',type:'pdf',stage:'Mains'}]}
+<main>
+  <div id="resourcesPanel" class="grid"></div>
+  <div id="portfolioPanel" class="grid" style="display:none"></div>
+  <div id="aboutPanel" class="panel" style="display:none;margin-top:12px">
+    <h3 style="font-family:var(--mono)">About Akash Sankar</h3>
+    <p class="lead">I build hardened backends and theatrical frontends — a hybrid of security-first engineering and artist-level UI craft. This demo bundles my portfolio highlights and a free UPSC notes vault for aspirants.</p>
+  </div>
+</main>
+
+<footer>© <span id="y"></span> Akash Sankar • SKY HERE!</footer>
+
+  </div>  <div id="popup" class="popup" style="display:none"></div>
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="panel">
+      <div id="modalTitle">Preparing download...</div>
+      <div class="progress" aria-hidden="false"><i id="modalBar"></i></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="modalStart">Start</button><button class="btn" id="modalClose">Close</button></div>
+    </div>
+  </div>  <script>
+    // ===== DATA (UPSC materials) =====
+    const DATA = [
+      {id:'polity',title:'Polity',description:'Consolidated notes, previous year Qs, MCQ sets',tags:['constitution','important'],materials:[{id:'p1',title:'Polity Notes - 2025',url:'https://cdn.visionias.in/value_added_material/5ca16-polity.pdf',size:'4.2MB',type:'pdf',stage:'Prelims'},{id:'p2',title:'Polity MCQs',url:'https://uploads.iasscore.in/pdf/STATIC_MATERIAL_Polity_100.pdf',size:'2.1MB',type:'pdf',stage:'Prelims'}]},
+      {id:'history',title:'History',description:'Ancient to Modern concise notes & timelines',tags:['timelines'],materials:[{id:'h1',title:'Ancient History Notes',url:'https://drive.google.com/uc?export=download&id=DRIVE_FILE_ID_HISTORY',size:'5.4MB',type:'pdf',stage:'Prelims'}]},
+      {id:'geography',title:'Geography',description:'Maps, diagrams, pattern questions',tags:['maps'],materials:[{id:'g1',title:'Geography Diagrams',url:'https://cdn.visionias.in/value_added_material/7ef8f-geography-optional-paper-1-3.pdf',size:'3.2MB',type:'pdf',stage:'Prelims'}]},
+      {id:'economics',title:'Economics',description:'Indicators, graphs & quick formulas',tags:['graphs'],materials:[{id:'e1',title:'Economics Cheatsheet',url:'https://cdn.visionias.in/value_added_material/63a09-pt_365_economy.pdf',size:'2.6MB',type:'pdf',stage:'Mains'}]},
+      {id:'environment',title:'Environment',description:'Biodiversity notes and policies',tags:['environment'],materials:[{id:'env1',title:'Environment Notes',url:'https://www.drishtiias.com/images/pdf/Environment%20&%20Ecology%20(Quick%20Book)%20-For%20web.pdf',size:'3.0MB',type:'pdf',stage:'Prelims'}]},
+      {id:'science',title:'Science & Tech',description:'Latest tech summaries & GS connections',tags:['tech'],materials:[{id:'s1',title:'Science Summary',url:'https://cdn.visionias.in/value_added_material/1fe1a-pt_365_science_and_technology.pdf',size:'1.2MB',type:'pdf',stage:'Prelims'}]},
+      {id:'ethics',title:'Ethics',description:'Case studies and answer frameworks',tags:['ethics'],materials:[{id:'et1',title:'Ethics Cases',url:'https://cdn.visionias.in/value_added_material/064c0-mains_365_ethics.pdf',size:'2.9MB',type:'pdf',stage:'Mains'}]},
+      {id:'current',title:'Current Affairs',description:'Monthly compilations and editorials',tags:['current'],materials:[{id:'c1',title:'Current Affairs - Jul 2025',url:'https://iasparliament.in-maa-1.linodeobjects.com/CurrentAffairs/Current-Affairs-Magazine-Prelim-Bits-december%202024_compressed.pdf',size:'8.1MB',type:'pdf',stage:'Prelims'}]},
+      {id:'optional',title:'Optional: Public Administration',description:'Syllabus-aligned notes',tags:['optional'],materials:[{id:'o1',title:'Public Admin Notes',url:'https://nibmehub.com/opac-service/pdf/read/Public%20Administration%20by%20Laxmikanth.pdf',size:'6.2MB',type:'pdf',stage:'Optional'}]},
+      {id:'ethn',title:'Sociology',description:'Concept maps & theorists',tags:['theory'],materials:[{id:'so1',title:'Sociology Concepts',url:'https://cdn.visionias.in/misc/gyeklxa42fs01707799820.pdf',size:'4.8MB',type:'pdf',stage:'Mains'}]},
+      {id:'geopol',title:'International Relations',description:'Treaties, institutions & case studies',tags:['ir'],materials:[{id:'ir1',title:'IR Summaries',url:'https://cdn.visionias.in/value_added_material/b7e53-pt_365_international_relations.pdf',size:'3.6MB',type:'pdf',stage:'Mains'}]},
+      {id:'law',title:'Law & Governance',description:'Acts, judgments & governance notes',tags:['law'],materials:[{id:'l1',title:'Constitutional Law',url:'https://cdnbbsr.s3waas.gov.in/s380537a945c7aaa788ccfcdf1b99b5d8f/uploads/2023/05/2023050195.pdf',size:'5.0MB',type:'pdf',stage:'Mains'}]}
     ];
 
-    function createCard(subject) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `<h2>${subject.title}</h2><p>${subject.description}</p><div class="materials"></div>`;
-      const materialsDiv = card.querySelector('.materials');
-      subject.materials.forEach(m => {
-        const mat = document.createElement('div');
-        mat.className = 'material';
-        mat.innerHTML = `<h3>${m.title}</h3><small>${m.size} | ${m.type.toUpperCase()} | ${m.stage}</small><button>Download</button>`;
-        mat.querySelector('button').addEventListener('click', () => {
-          showPopup(`Initiating secure transfer: ${m.title}`);
-          setTimeout(()=> window.open(m.url,'_blank'),1000);
-        });
-        materialsDiv.appendChild(mat);
+    // ===== render resources (mobile-optimized) =====
+    const resourcesPanel = document.getElementById('resourcesPanel');
+    function makeCard(s){
+      const el = document.createElement('div'); el.className='card';
+      el.innerHTML = `<div class="title">${s.title}</div><div class="desc">${s.description}</div><div class="materials"></div>`;
+      const materials = el.querySelector('.materials');
+      s.materials.forEach(m=>{
+        const mEl = document.createElement('div'); mEl.className='material';
+        mEl.innerHTML = `<div><strong>${m.title}</strong><div style="color:var(--muted);font-size:12px">${m.size} • ${m.type} • ${m.stage}</div></div><div><button class="download">Download</button></div>`;
+        const btn = mEl.querySelector('button');
+        btn.addEventListener('click',()=>onDownload({subject:s.id,mid:m.id,url:m.url,title:m.title}));
+        materials.appendChild(mEl);
       });
-      return card;
+      return el;
     }
+    DATA.forEach(d=>resourcesPanel.appendChild(makeCard(d)));
 
-    const grid = document.getElementById('materialsGrid');
-    subjects.forEach(s => grid.appendChild(createCard(s)));
+    // ===== portfolio demo =====
+    const portfolioPanel = document.getElementById('portfolioPanel');
+    const PROJECTS = [
+      {title:'Secure Vault UI',desc:'A cinematic dashboard combining threat telemetry and visual storytelling',link:'#'},
+      {title:'Adaptive Auth Flow',desc:'Progressive 2FA with biometric fallback and graceful degradation',link:'#'},
+      {title:'Visual Threat Mapper',desc:'Realtime geospatial threat visualizer with cinematic motion design',link:'#'}
+    ];
+    PROJECTS.forEach(p=>{
+      const card=document.createElement('div');card.className='card project';
+      card.innerHTML = `<div class="thumb">PRJ</div><div class="proj-meta"><div class="proj-title">${p.title}</div><div class="proj-desc">${p.desc}</div></div>`;
+      portfolioPanel.appendChild(card);
+    });
 
-    function showPopup(msg) {
-      const popup = document.createElement('div');
-      popup.className = 'popup';
-      popup.innerText = msg;
-      document.getElementById('popup-container').appendChild(popup);
-      setTimeout(()=> popup.remove(), 4000);
-    }
+    // ===== tabs =====
+    document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',ev=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); ev.currentTarget.classList.add('active');
+      const tab=ev.currentTarget.dataset.tab;
+      document.getElementById('resourcesPanel').style.display = tab==='resources' ? '' : 'none';
+      document.getElementById('portfolioPanel').style.display = tab==='portfolio' ? '' : 'none';
+      document.getElementById('aboutPanel').style.display = tab==='about' ? '' : 'none';
+    }));
 
-    const canvas = document.getElementById('bg');
-    const ctx = canvas.getContext('2d');
-    let drops = [];
+    // ===== download modal logic =====
+    const modal = document.getElementById('modal'); const modalBar = document.getElementById('modalBar'); const modalTitle = document.getElementById('modalTitle'); let active=null;
+    function onDownload(meta){ active = meta; modalTitle.textContent = `Ready: ${meta.title}`; modalBar.style.width='0%'; modal.classList.add('show'); if(Math.random()<0.5) showPopup('Tip: Use the primary download if mirror fails.'); }
+    document.getElementById('modalClose').addEventListener('click',()=>{modal.classList.remove('show'); active=null});
+    document.getElementById('modalStart').addEventListener('click',()=>{
+      if(!active) return; simulateDownload(active).then(ok=>{ modal.classList.remove('show'); if(ok){ window.open(active.url,'_blank'); } active=null; });
+    });
+    function simulateDownload(){ return new Promise(res=>{ let p=0; modalBar.style.width='0%'; const id=setInterval(()=>{ p+=10+Math.random()*20; if(Math.random()<0.06){ clearInterval(id); modalTitle.textContent='Network hiccup — try again'; showPopup('Connection glitch. Retrying might help.'); res(false); return } modalBar.style.width = Math.min(100,p)+'%'; if(p>=100){ clearInterval(id); modalTitle.textContent='Completed ✓'; showPopup('Download ready — check your downloads.'); setTimeout(()=>res(true),400); } }, isMobile()?260:140); }); }
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    // ===== hacker popups =====
+    function showPopup(msg){ const el=document.getElementById('popup'); el.textContent = '▸ ' + msg; el.style.display='block'; setTimeout(()=>el.style.display='none',3600); }
 
-    function createDrop() {
-      return {
-        x: Math.random() * canvas.width,
-        y: 0,
-        r: Math.random() * 2 + 1,
-        d: Math.random() * 0.5 + 0.5
-      };
-    }
-    for (let i=0;i<100;i++) drops.push(createDrop());
+    // ===== background canvas water-drop (optimized) =====
+    const canvas = document.getElementById('bgCanvas'); const ctx = canvas.getContext('2d'); let dpr = Math.max(1,Math.min(2,devicePixelRatio||1)); function resize(){ canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; ctx.setTransform(dpr,0,0,dpr,0,0);} resize(); window.addEventListener('resize',resize);
+    const drops = []; function addDrop(x,y,r=3){ drops.push({x,y,r,age:0,life:120,vx:(Math.random()-0.5)*0.4,vy:0.4+Math.random()*0.9}); }
+    setInterval(()=>{ addDrop(Math.random()*innerWidth, -10, 2+Math.random()*5); }, isMobile()?600:320);
+    setInterval(()=>{ addDrop(Math.random()*innerWidth, Math.random()*innerHeight, 6+Math.random()*12); }, isMobile()?3800:2500);
+    function draw(){ ctx.clearRect(0,0,innerWidth,innerHeight); // subtle code stream
+      const cols = isMobile()?30:80; for(let i=0;i<cols;i++){ const x = (i/cols) * innerWidth + ((Date.now()/2000)%innerWidth); ctx.fillStyle = 'rgba(255,255,255,0.01)'; ctx.fillRect((x*0.7 + i*6)%innerWidth, (i*12)%innerHeight, isMobile()?1:2, isMobile()?8:14); }
+      for(let i=drops.length-1;i>=0;i--){ const d=drops[i]; d.age++; d.x+=d.vx; d.y+=d.vy; d.vy *= 1.002; const alpha = Math.max(0,1 - d.age/(d.life||130)); const g = ctx.createRadialGradient(d.x,d.y,0,d.x,d.y,d.r*8); g.addColorStop(0,`rgba(255,255,255,${0.06*alpha})`); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(d.x,d.y,d.r*8,0,Math.PI*2); ctx.fill(); ctx.fillStyle = `rgba(255,255,255,${0.28*alpha})`; ctx.beginPath(); ctx.ellipse(d.x,d.y,d.r,d.r*1.6,0,0,Math.PI*2); ctx.fill(); const rippleRadius = d.age*0.4; ctx.strokeStyle = `rgba(255,255,255,${0.02*(1-alpha)})`; ctx.beginPath(); ctx.arc(d.x,d.y,rippleRadius,0,Math.PI*2); ctx.stroke(); if(d.age > d.life) drops.splice(i,1);} requestAnimationFrame(draw);} draw();
 
-    function draw() {
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      ctx.fillStyle = 'rgba(255,255,255,0.15)';
-      ctx.beginPath();
-      for (let i=0;i<drops.length;i++) {
-        let d = drops[i];
-        ctx.moveTo(d.x, d.y);
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI*2, true);
-      }
-      ctx.fill();
-      move();
-    }
+    // ===== custom cursor =====
+    const cursor = document.getElementById('cursorEl'); if(!isMobile()){ window.addEventListener('mousemove',e=>{ cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; }); document.addEventListener('mousedown',()=>{ cursor.classList.add('small'); setTimeout(()=>cursor.classList.remove('small'),160); }); }
+    function isMobile(){ return matchMedia('(pointer:coarse)').matches || innerWidth < 600 }
 
-    function move() {
-      for (let i=0;i<drops.length;i++) {
-        let d = drops[i];
-        d.y += d.d*3;
-        if (d.y > canvas.height) {
-          drops[i] = createDrop();
-          drops[i].y = 0;
-        }
-      }
-    }
-    setInterval(draw, 33);
-  </script>
-</body>
+    // ===== small accessibility & page behaviors =====
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('exploreBtn').addEventListener('click',()=>{ document.querySelector('[data-tab="resources"]').click(); document.querySelector('.card').scrollIntoView({behavior:'smooth'}); showPopup('Vault opened.'); });
+    document.getElementById('contactBtn').addEventListener('click',()=>{ showPopup('Email: akash@example.com (replace with real)'); });
+
+    // keyboard escape
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.getElementById('modal').classList.remove('show'); } });
+
+  </script></body>
 </html>
